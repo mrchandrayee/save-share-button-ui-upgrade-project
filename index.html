@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save / Share Button UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero">
+  <h1>SAVE / SHARE BUTTON<br>UI UPGRADE</h1>
+  <p>HTML | CSS | JS</p>
+</header>
+
+<section class="demo">
+<h2>BASIC BUTTON UI</h2>
+<div class="panel basic-panel">
+  <div class="actions basic-actions">
+    <button class="basic-btn save-basic" id="saveBasic" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>
+      <span>Save</span>
+    </button>
+    <button class="basic-btn share-basic" id="shareBasic">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg>
+      <span>Share</span>
+    </button>
+  </div>
+</div>
+</section>
+
+<section class="demo premium-demo">
+<h2>PREMIUM BUTTON UI</h2>
+<div class="panel premium-panel">
+  <div class="actions premium-actions">
+    <button class="premium-btn save-premium" id="premiumSaveBtn" aria-pressed="false">
+      <span class="gooey-liquid" aria-hidden="true"></span>
+      <span class="orbit" aria-hidden="true"></span>
+      <svg class="premium-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>
+      <span class="premium-label">Save</span>
+      <span class="saved-check" aria-hidden="true">✓</span>
+    </button>
+    <button class="premium-btn share-premium" id="premiumShareBtn">
+      <span class="gooey-liquid" aria-hidden="true"></span>
+      <span class="orbit" aria-hidden="true"></span>
+      <svg class="premium-icon share-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg>
+      <span class="premium-label">Share</span>
+    </button>
+  </div>
+</div>
+<p class="status" id="status" aria-live="polite"></p>
+</section>
+
+<svg class="svg-filters" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="gooey-filter">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="goo"/>
+      <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+    </filter>
+  </defs>
+</svg>
+
+<section class="code-grid" aria-label="Readable code extracted from video">
+<div class="code-window">
+  <div class="window-head"><i></i><i></i><i></i><b>HTML</b></div>
+  <pre><code>&lt;div class="button-group"&gt;
+  &lt;article class="panel premium-panel"&gt;
+    &lt;div class="premium-actions"&gt;
+      &lt;button class="premium-btn save-premium"&gt;
+        &lt;span class="gooey-liquid"&gt;&lt;/span&gt;
+        &lt;span class="orbit"&gt;&lt;/span&gt;
+        &lt;span class="premium-icon"&gt;&lt;/span&gt;
+        &lt;span class="premium-label"&gt;Save&lt;/span&gt;
+        &lt;span class="saved-check"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="share-premium"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+</div>
+<div class="code-window">
+  <div class="window-head"><i></i><i></i><i></i><b>CSS</b></div>
+  <pre><code><em>.save-premium</em> {
+  --button-color: #16845b;
+  --button-light: #39ae7e;
+}
+<em>.share-premium</em> {
+  --button-color: #216bd7;
+  --button-light: #59a0ff;
+}
+<em>.gooey-liquid</em> { filter: url(#gooey-filter); }
+<em>.gooey-liquid::before</em> {
+  background: linear-gradient(135deg,
+    var(--button-light), var(--button-color));
+}
+<em>.premium-btn:hover .gooey-liquid::before</em> {
+  animation: gooey-pill .55s
+    cubic-bezier(.22, 1, .36, 1) forwards;
+}
+<em>.premium-btn:hover .orbit</em> {
+  animation: share-ripple 1s;
+}</code></pre>
+</div>
+<div class="code-window js-code">
+  <div class="window-head"><i></i><i></i><i></i><b>JavaScript</b></div>
+  <pre><code>premiumSaveBtn.addEventListener("click", () =&gt; {
+  const isSaved = premiumSaveBtn.classList.toggle("is-saved");
+  premiumSaveBtn.setAttribute("aria-pressed", isSaved);
+  premiumSaveBtn.querySelector(".premium-label").textContent =
+    isSaved ? "Saved" : "Save";
+});</code></pre>
+</div>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
